@@ -579,6 +579,22 @@
     </div>
   </section>
 
+  <!-- Video Section -->
+  <section class="section bg-light" aria-label="See It In Action">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="section-tag" data-i18n="vid_tag">See It In Action</span>
+        <h2 class="section-title" data-i18n="vid_title">Watch How It <em>Works</em></h2>
+        <p class="section-desc" data-i18n="vid_desc">See exactly how our AI system responds to leads in under 60 seconds and books appointments automatically.</p>
+      </div>
+      <div style="max-width:960px; margin:0 auto; border-radius:16px; overflow:hidden; box-shadow:0 20px 60px rgba(84,0,177,0.1); border:1px solid rgba(84,0,177,0.05);">
+        <video id="video-player" controls style="width:100%; display:block;">
+          <source src="RealEstateAd.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
   <!-- How It Works -->
   <section id="how-it-works" class="section" aria-label="How It Works">
     <div class="section-inner">
@@ -857,6 +873,9 @@
         sol5_desc: "Des appels automatis\u00e9s qualifient les leads et dirigent les prospects chauds directement vers votre t\u00e9l\u00e9phone.",
         sol6_title: "Z\u00e9ro Technologie Requise",
         sol6_desc: "Nous construisons tout pour vous en 3\u20135 jours. Pas de codage. Pas de courbe d\u2019apprentissage.",
+        vid_tag: "Voyez-le en Action",
+        vid_title: "Regardez Comment \u00c7a <em>Fonctionne</em>",
+        vid_desc: "Voyez exactement comment notre syst\u00e8me IA r\u00e9pond aux leads en moins de 60 secondes et r\u00e9serve des rendez-vous automatiquement.",
         res_tag: "R\u00e9sultats Prouv\u00e9s",
         res_title: "Des Chiffres Qui <em>Parlent d\u2019Eux-M\u00eames</em>",
         res1: "Rendez-vous",
@@ -947,6 +966,13 @@
           el.innerHTML = enOriginals[key];
         }
       });
+
+      /* Switch video */
+      const video = document.getElementById('video-player');
+      if (video) {
+        video.src = currentLang === 'fr' ? 'RealEstateAd-FR.mp4' : 'RealEstateAd.mp4';
+        video.load();
+      }
     }
   </script>
 </body>
